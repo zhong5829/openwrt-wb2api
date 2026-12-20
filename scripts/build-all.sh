@@ -2,8 +2,8 @@
 #
 # 交叉编译目标路由器的 wb2api 二进制，并打成对应格式的包（Linux / macOS / CI 用）。
 #
-# 只构建 scripts/target.env 里那一台设备：默认 Cudy TR3000 v1 (ubootmod) +
-# ImmortalWrt 25.12-SNAPSHOT（aarch64_cortex-a53 + linux/arm64 + apk 格式）。
+# 只构建 scripts/target.env 里那一台设备：默认 MU300 +
+# OpenWrt 25.12（aarch64_generic + linux/arm64 + apk 格式）。
 # 一次构建只有 1 个二进制、2 个包（主程序 + LuCI）。
 #
 # 格式由 TARGET_PKG 决定：
@@ -32,7 +32,7 @@ SKIP_PACK=0
 if [ -f "$ROOT/scripts/target.env" ]; then
 	. "$ROOT/scripts/target.env"
 fi
-TARGET_ARCH="${TARGET_ARCH:-aarch64_cortex-a53}"
+TARGET_ARCH="${TARGET_ARCH:-aarch64_generic}"
 TARGET_GOARCH="${TARGET_GOARCH:-arm64}"
 TARGET_PKG="${TARGET_PKG:-apk}"
 TARGET_FORMAT="${TARGET_FORMAT:-tgz}"

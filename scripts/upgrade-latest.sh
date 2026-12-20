@@ -9,13 +9,13 @@
 #   sh /tmp/upgrade-latest.sh --force    # 版本相同也重装
 #
 # 环境变量：
-#   REPO=YYNFFS/openwrt-wb2api          仓库
+#   REPO=zhong5829/openwrt-wb2api          仓库
 #   ASSET_HOST=https://github.com       Releases 资源下载域名（换了 CDN/镜像时用）
 #
 # 依赖：curl、sha256sum（busybox 自带）、awk/sed
 set -e
 
-REPO=${REPO:-YYNFFS/openwrt-wb2api}
+REPO=${REPO:-zhong5829/openwrt-wb2api}
 ASSET_HOST=${ASSET_HOST:-https://github.com}
 CHECK=0
 FORCE=0

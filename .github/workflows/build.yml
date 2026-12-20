@@ -6,8 +6,8 @@
 #   - 手动 workflow_dispatch
 #   - 每周一 05:00 UTC 重建一次，防止 Release 资产丢失或过期
 #
-# 目标平台来自 scripts/target.env（默认 Cudy TR3000 v1 (ubootmod) +
-# ImmortalWrt 25.12-SNAPSHOT，aarch64_cortex-a53 + linux/arm64 + apk）：
+# 目标平台来自 scripts/target.env（默认 MU300 +
+# OpenWrt 25.12.5，aarch64_generic + linux/arm64 + apk）：
 #   产出 1 个静态二进制 → 1 个架构的主程序包 + LuCI 界面包 = 2 个包。
 #   TARGET_PKG=ipk 时改出 ipk（24.10 及更早），其余流程一致。
 # 换路由器 / 换固件基线只改 scripts/target.env，工作流不用动。
@@ -65,12 +65,12 @@ jobs:
             echo "version=$VERSION"
             echo "tag=v$VERSION"
             echo "pkg=${TARGET_PKG:-apk}"
-            echo "arch=${TARGET_ARCH:-aarch64_cortex-a53}"
+            echo "arch=${TARGET_ARCH:-aarch64_generic}"
             echo "goarch=${TARGET_GOARCH:-arm64}"
             echo "release=${TARGET_RELEASE:-}"
             echo "device=${TARGET_DEVICE:-}"
           } >> "$GITHUB_OUTPUT"
-          echo "版本 $VERSION / ${TARGET_PKG:-apk} / ${TARGET_ARCH:-aarch64_cortex-a53} / ${TARGET_RELEASE:-}"
+          echo "版本 $VERSION / ${TARGET_PKG:-apk} / ${TARGET_ARCH:-aarch64_generic} / ${TARGET_RELEASE:-}"
           go version
 
       - name: 准备 apk 签名密钥
@@ -132,7 +132,7 @@ jobs:
           set -e
           . scripts/target.env
           PKG="${TARGET_PKG:-apk}"
-          ARCH="${TARGET_ARCH:-aarch64_cortex-a53}"
+          ARCH="${TARGET_ARCH:-aarch64_generic}"
           VER="${{ steps.ver.outputs.version }}"
           {
             echo "包版本：\`$VER\`"

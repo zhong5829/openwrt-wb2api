@@ -12,18 +12,18 @@
 > 本版对应上游提交 [`409d86f`](https://github.com/misakano7545/workbuddy2api-panel/commit/409d86f89a7e5399d44593e3273da36e6b45273c)（2026-12-20）：
 > feat(panel): 模型规则页加账号状态列并剔除 disabled 号（issue #409）
 >
-> 包版本 `1.15.0+git20261220.409d86f`；只构建 **Cudy TR3000 v1 (ubootmod) + ImmortalWrt 25.12-SNAPSHOT r38514**。
+> 包版本 `1.15.0+git20261220.409d86f`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
 <!-- upstream-version:end -->
 
-> 目标设备：**Cudy TR3000 v1 (ubootmod)**，**ImmortalWrt 25.12-SNAPSHOT r38514 / kernel 6.12.112**
-> （mediatek filogic / `aarch64_cortex-a53`）。仓库只构建这一台设备、这一种包格式。
+> 目标设备：**MU300**，**OpenWrt 25.12.5 r33051**
+> （Spreadtrum UMS9620 / `aarch64_generic`）。仓库只构建这一台设备、这一种包格式。
 
 ## 0. 仓库、下载与包格式
 
 | 项 | 地址 |
 | --- | --- |
-| 本仓库（打包层 + CI） | <https://github.com/YYNFFS/openwrt-wb2api> |
-| 成品包下载 | <https://github.com/YYNFFS/openwrt-wb2api/releases/latest> |
+| 本仓库（打包层 + CI） | <https://github.com/zhong5829/openwrt-wb2api> |
+| 成品包下载 | <https://github.com/zhong5829/openwrt-wb2api/releases/latest> |
 | 上游网关项目 | <https://github.com/misakano7545/workbuddy2api-panel> |
 
 **格式是 apk，不是 ipk。** OpenWrt / ImmortalWrt 从 25.12 起把包管理器换成 apk
@@ -31,7 +31,7 @@
 本仓库因此改用 `apk mkpkg` 打包，一次只出两个文件：
 
 ```
-workbuddy2api-1.15.0_git20261202.9d1d019-r1.apk          # 主程序（aarch64_cortex-a53）
+workbuddy2api-1.15.0_git20261202.9d1d019-r1.apk          # 主程序（aarch64_generic）
 luci-app-workbuddy2api-1.15.0_git20261202.9d1d019-r1.apk # LuCI 界面（noarch）
 ```
 
@@ -69,11 +69,11 @@ cp apk-key.pub /etc/apk/keys/
 ### 面板里的「检查更新」走本仓库
 
 包内面板（`/panel/` → 配置 → 版本与更新）的**检查更新 / 安装 / 打开 Release** 默认走
-`YYNFFS/openwrt-wb2api`：
+`zhong5829/openwrt-wb2api`：
 
 | 面板按钮 | 实际行为 |
 | --- | --- |
-| 检查更新 | 读 `https://api.github.com/repos/YYNFFS/openwrt-wb2api/releases`，按版本号取最新一个 |
+| 检查更新 | 读 `https://api.github.com/repos/zhong5829/openwrt-wb2api/releases`，按版本号取最新一个 |
 | 安装（一键更新） | 认 `/etc/apk` 判出 apk 体系 → 按资产名（文件名的 `~` 已写成 `.`）挑两个 `.apk` → 下到 `/tmp/wb2api-update/` → 校验 sha256 → setsid 执行 `apk add --allow-untrusted` → 重启服务 |
 | 打开 Release | 跳到本仓库对应 Release 页面 |
 | 自动更新 | `config.json` 的 `update.auto_enabled` / `auto_time`（默认关，出厂模板是 `false`） |
@@ -123,10 +123,10 @@ README 顶部锚点（`upstream-version`）由 `scripts/update-readme-version.py
 ### 目标平台（`scripts/target.env`）
 
 ```
-TARGET_ARCH=aarch64_cortex-a53     # Cudy TR3000 / MT7981，filogic 的 DISTRIB_ARCH
+TARGET_ARCH=aarch64_generic     # MU300 / UMS9620 的 DISTRIB_ARCH
 TARGET_GOARCH=arm64
 TARGET_PKG=apk                     # 25.12+；改 ipk 就回 24.10 及更早
-TARGET_RELEASE=ImmortalWrt 25.12-SNAPSHOT r38514
+TARGET_RELEASE=OpenWrt 25.12.5 r38514
 ```
 
 换设备 / 换基线只改这几行，工作流和打包脚本都不用动。
@@ -156,14 +156,14 @@ git -c http.version=HTTP/1.1 push origin main
 | 项目 | 要求 |
 |---|---|
 | 固件 | **ImmortalWrt / OpenWrt 25.12 及以上（apk）**；24.10 及更早需要把 `TARGET_PKG` 改成 `ipk` 重打 |
-| 设备 | Cudy TR3000 v1 / v1 (ubootmod)，mediatek filogic，`aarch64_cortex-a53` |
+| 设备 | MU300，Spreadtrum UMS9620，`aarch64_generic` |
 | 内存 | 建议 ≥ 128 MB 可用 |
 | 存储 | 程序 6.9 MiB + 数据（账号凭证、状态）约 20 MB |
 
 架构确认（路由器上）：
 
 ```sh
-cat /etc/openwrt_release          # DISTRIB_ARCH 应为 aarch64_cortex-a53
+cat /etc/openwrt_release          # DISTRIB_ARCH 应为 aarch64_generic
 apk --print-arch                  # 25.12 上等价命令
 ```
 
@@ -202,7 +202,7 @@ grep '"api_key"' /etc/workbuddy2api/config.json
 
 ```sh
 curl -fsSL -o /tmp/upgrade-latest.sh \
-  https://raw.githubusercontent.com/YYNFFS/openwrt-wb2api/main/scripts/upgrade-latest.sh
+  https://raw.githubusercontent.com/zhong5829/openwrt-wb2api/main/scripts/upgrade-latest.sh
 sh /tmp/upgrade-latest.sh --check   # 只看有没有新版
 sh /tmp/upgrade-latest.sh          # 检查并升级
 sh /tmp/upgrade-latest.sh --force  # 版本相同也重装
@@ -301,7 +301,7 @@ bash scripts/verify-dist.sh            # 校验
 
 ```sh
 APK_BIN=.toolchain/apk.static python3 scripts/build-apk.py \
-    --arch aarch64_cortex-a53 --binary prebuilt/wb2api-linux-arm64 --out dist
+    --arch aarch64_generic --binary prebuilt/wb2api-linux-arm64 --out dist
 APK_BIN=.toolchain/apk.static python3 scripts/verify-apk.py dist/*.apk
 ```
 
@@ -348,7 +348,7 @@ rm -rf /etc/workbuddy2api          # 连同账号凭证一起删，谨慎
 A：公钥没装。把 Release 里的 `apk-key.pub` 放到 `/etc/apk/keys/` 再装；或临时加 `--allow-untrusted`。
 
 **Q：`apk add` 报 `unsatisfiable constraints: libc`？**
-A：固件不是 25.12 或包架构不对。先在路由器确认 `apk --print-arch` 输出 `aarch64_cortex-a53`。
+A：固件不是 25.12 或包架构不对。先在路由器确认 `apk --print-arch` 输出 `aarch64_generic`。
 
 **Q：装完 `workbuddy2api` 命令找不到 / 服务起不来？**
 A：`/etc/init.d/workbuddy2api running` 看状态，`logread -e workbuddy2api | tail -20` 看原因；

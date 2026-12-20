@@ -26,7 +26,7 @@ import paramiko
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-REPO = os.environ.get("REPO", "YYNFFS/openwrt-wb2api")
+REPO = os.environ.get("REPO", "zhong5829/openwrt-wb2api")
 UA = {"User-Agent": "wb2api-deploy/1.0"}
 
 

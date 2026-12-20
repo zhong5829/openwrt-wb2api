@@ -138,7 +138,7 @@ def check_apk(apk_bin: str, path: Path):
         else:
             ok("arch = noarch")
     else:
-        want_arch = os.environ.get("TARGET_ARCH", "aarch64_cortex-a53")
+        want_arch = os.environ.get("TARGET_ARCH", "aarch64_generic")
         if info.get("arch") != want_arch:
             fail("arch = %r，期望 %r" % (info.get("arch"), want_arch))
         else:

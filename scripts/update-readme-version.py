@@ -65,7 +65,7 @@ def load_target_device() -> str:
         m = re.search(r'TARGET_DEVICE:=\s*"?([^"\n}]+)"?', read_text(env))
         if m:
             return m.group(1).strip()
-    return "aarch64_cortex-a53"
+    return "aarch64_generic"
 
 
 def render_block(rec: dict, device: str) -> str:

@@ -47,7 +47,7 @@ VERSION = _resolve_version()
 RELEASE = (os.environ.get("PKG_RELEASE", "").strip() or "1")
 MAINTAINER = "YG"
 LICENSE = "MIT"
-URL = "https://github.com/YYNFFS/openwrt-wb2api"
+URL = "https://github.com/zhong5829/openwrt-wb2api"
 EPOCH = 1735689600  # 固定时间戳，保证可复现构建
 
 CONFFILES = ["/etc/config/workbuddy2api", "/etc/workbuddy2api/config.default.json"]

@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)                      # package/workbuddy2api
 SRC = os.path.join(PKG, "src")
 
-REPO = "YYNFFS/openwrt-wb2api"
+REPO = "zhong5829/openwrt-wb2api"
 
 # 覆盖式写入的新文件（相对 src）
 NEW_FILES = [

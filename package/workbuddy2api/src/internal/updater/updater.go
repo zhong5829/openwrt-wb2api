@@ -160,7 +160,7 @@ func New(version, repository, configPath string, settings Settings) *Manager {
 		executable = resolved
 	}
 	if repository == "" {
-		repository = "YYNFFS/openwrt-wb2api"
+		repository = "zhong5829/openwrt-wb2api"
 	}
 	if settings.AutoTime == "" {
 		settings.AutoTime = "04:00"
