@@ -202,9 +202,12 @@ jobs:
           set -e
           TAG="${{ steps.ver.outputs.tag }}"
           PKG="${{ steps.ver.outputs.pkg }}"
-          # 只上传真实存在的文件：glob 不匹配时不能把字面量传给 gh
+          # 只上传真实存在的文件：glob 不匹配时不能把字面量传给 gh；
+          # apk-key.pub 仅在配了 APK_SIGN_KEY（签名构建）时才存在
           shopt -s nullglob
-          FILES=(dist/*.apk dist/*.ipk dist/SHA256SUMS.txt dist/apk-key.pub)
+          FILES=(dist/*.apk dist/*.ipk dist/SHA256SUMS.txt)
+          [ -f dist/apk-key.pub ] && FILES+=(dist/apk-key.pub)
+          true
           [ ${#FILES[@]} -gt 0 ] || { echo "dist 里没有可发布的文件"; exit 1; }
           echo "将发布：${FILES[*]}"
           if gh release view "$TAG" >/dev/null 2>&1; then
