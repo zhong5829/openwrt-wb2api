@@ -9,10 +9,10 @@
 二进制 `CGO_ENABLED=0` 静态编译，不依赖 libc 版本，也不需要 python / bash / redis。
 
 <!-- upstream-version:start -->
-> 本版对应上游提交 [`02542a6`](https://github.com/misakano7545/workbuddy2api-panel/commit/02542a6532a1ff058f64d9c585b92ae83d1ce77c)（2026-12-21）：
-> merge PR #422: 补齐清仓窗口 4/5/6 下拉选项
+> 本版对应上游提交 [`942bfe1`](https://github.com/misakano7545/workbuddy2api-panel/commit/942bfe10eaf5024b71cf572019de3024d775d038)（2026-12-22）：
+> feat(panel): 吐字速率折线空档改淡虚线连接并标注段数
 >
-> 包版本 `1.15.0+git20261221.02542a6`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
+> 包版本 `1.15.0+git20261222.942bfe1`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
 <!-- upstream-version:end -->
 
 > 目标设备：**MU300**，**OpenWrt 25.12.5 r33051**
