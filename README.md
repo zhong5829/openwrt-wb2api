@@ -9,10 +9,10 @@
 二进制 `CGO_ENABLED=0` 静态编译，不依赖 libc 版本，也不需要 python / bash / redis。
 
 <!-- upstream-version:start -->
-> 本版对应上游提交 [`2141c86`](https://github.com/misakano7545/workbuddy2api-panel/commit/2141c8680a7a3484b88c257cb581bd216ebed41f)（2026-12-21）：
-> merge PR #416: 积分到期分布改为账号 × 剩余天数矩阵
+> 本版对应上游提交 [`02542a6`](https://github.com/misakano7545/workbuddy2api-panel/commit/02542a6532a1ff058f64d9c585b92ae83d1ce77c)（2026-12-21）：
+> merge PR #422: 补齐清仓窗口 4/5/6 下拉选项
 >
-> 包版本 `1.15.0+git20261221.2141c86`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
+> 包版本 `1.15.0+git20261221.02542a6`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
 <!-- upstream-version:end -->
 
 > 目标设备：**MU300**，**OpenWrt 25.12.5 r33051**
