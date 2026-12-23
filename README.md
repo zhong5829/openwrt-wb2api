@@ -9,10 +9,10 @@
 二进制 `CGO_ENABLED=0` 静态编译，不依赖 libc 版本，也不需要 python / bash / redis。
 
 <!-- upstream-version:start -->
-> 本版对应上游提交 [`6335ecc`](https://github.com/misakano7545/workbuddy2api-panel/commit/6335ecc0d89cd9f8e08ca5abdec7f837bdd1cbb3)（2026-12-23）：
-> merge PR #431: 错误汇总按时间窗口聚合与归因
+> 本版对应上游提交 [`d8dcede`](https://github.com/misakano7545/workbuddy2api-panel/commit/d8dcede81fc1b8c2681cb39eb51842bc8afccb3f)（2026-12-23）：
+> docs: 注明两次余额刷新之间到期桶分布为本地近似
 >
-> 包版本 `1.15.0+git20261223.6335ecc`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
+> 包版本 `1.15.0+git20261223.d8dcede`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
 <!-- upstream-version:end -->
 
 > 目标设备：**MU300**，**OpenWrt 25.12.5 r33051**

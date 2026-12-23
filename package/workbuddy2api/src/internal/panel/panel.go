@@ -78,6 +78,9 @@ type Config struct {
 
 	// StickyCount 返回粘性会话绑定数；nil 时报告 0。
 	StickyCount func() int
+	// CacheStats 返回模型缓存时间统计快照（internal/cachestat.Tuner.Snapshot）；
+	// nil 时 /panel/api/cache_stats 返回 501。
+	CacheStats func() any
 
 	// Tasks 任务历史读取源（见 internal/taskhist）；nil 时 /panel/api/tasks 返回 501。
 	// 只读：写入在 scheduler，面板只管展示。
@@ -279,6 +282,15 @@ type loginSession struct {
 	// 出口与之后做任务用的出口必须是同一条，否则「先在这条 IP 上注册、再换一条用」
 	// 本身就是风控眼里的强关联信号，也查不出这号是哪个出口注册的。
 	proxyID string
+	// proxyDirect 加号时用户显式选了「直连」：账号落盘后写成 direct 绑定。
+	// 与「池里没有节点/开关关闭所以直连」区分开——后者不写绑定，保留默认规则。
+	proxyDirect bool
+	// proxyAuto 登录出口是自动挑选/按地区分配出来的：落盘绑定带 auto=true，
+	// 开启 rebind_minutes 时允许自动改绑；手动指定节点为 false。
+	proxyAuto bool
+	// proxyRegion 加号时用户选了「固定地区」：落盘为 region 绑定，节点故障时
+	// 只在本地区内自动换节点。
+	proxyRegion string
 	// processing 该 state 正在落盘（含签到/余额校验等副作用）。前端每 3s 轮询，而成功
 	// 分支的副作用可能耗时数秒：没有这个闸门，第二个并发 poll 会把整段流程再跑一遍。
 	processing bool
@@ -411,6 +423,8 @@ func (p *Panel) routes() {
 	p.mux.HandleFunc("GET /panel/api/model_probes", p.modelProbes)
 	p.mux.HandleFunc("GET /panel/api/config", p.getConfig)
 	p.mux.HandleFunc("POST /panel/api/config", p.saveConfig)
+	// 模型缓存时间统计（辅助设置会话粘性）：每模型样本统计与建议 TTL。
+	p.mux.HandleFunc("GET /panel/api/cache_stats", p.cacheStats)
 	// 客户端接入：只生成「路径 + 片段」，不写盘（面板可能在容器里，碰不到客户端机器）。
 	p.mux.HandleFunc("GET /panel/api/agent_config", p.agentConfig)
 	p.mux.HandleFunc("POST /panel/api/model_hidden", p.setModelHidden)
