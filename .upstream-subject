@@ -1,1 +1,1 @@
-feat(panel): 面板访问路径可配置（panel.path），根路径不再跳转
+merge PR #431: 错误汇总按时间窗口聚合与归因
