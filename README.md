@@ -9,10 +9,10 @@
 二进制 `CGO_ENABLED=0` 静态编译，不依赖 libc 版本，也不需要 python / bash / redis。
 
 <!-- upstream-version:start -->
-> 本版对应上游提交 [`a972061`](https://github.com/misakano7545/workbuddy2api-panel/commit/a9720616c97da9fef29cff31f455ffcf67570fcf)（2026-12-30）：
-> Revert "Merge pull request #466 from linghungegeg/feat/apikeys"
+> 本版对应上游提交 [`2a12af1`](https://github.com/misakano7545/workbuddy2api-panel/commit/2a12af1aa147707a18e68c68a4b0d804cb07f50b)（2027-01-01）：
+> merge PR #345: feat(panel): 数据表列宽可拖拽、可持久、可恢复
 >
-> 包版本 `1.15.0+git20261230.a972061`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
+> 包版本 `1.15.0+git20270101.2a12af1`；只构建 **MU300 + OpenWrt 25.12.5 r33051**。
 <!-- upstream-version:end -->
 
 > 目标设备：**MU300**，**OpenWrt 25.12.5 r33051**
